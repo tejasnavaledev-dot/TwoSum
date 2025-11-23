@@ -1,4 +1,4 @@
-// Sorted Array
+// TwoSum Problem
 
 // HashMap optimize solution
 public int[] twoSum(int[] nums, int target) {
@@ -49,4 +49,5 @@ public int[] twoSum(int[] nums, int target) {
         }
         return new int[] { -1, -1 };
     }
+
 }
