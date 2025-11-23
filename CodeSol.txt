@@ -1,0 +1,52 @@
+// Sorted Array
+
+// HashMap optimize solution
+public int[] twoSum(int[] nums, int target) {
+        if (nums == null || nums.length == 0)
+            return new int[] { -1, -1 };
+        HashMap<Integer,Integer> map = new HashMap<>();
+        for ( int i = 0 ; i < nums.length ; i++ ) {
+            int remain = target - nums[i];
+            if(map.containsKey(remain)) {
+                return new int[]{map.get(remain),i};
+            }
+            map.put(nums[i],i);
+        }
+        return new int[] { -1, -1 };
+}
+
+//sorted array solution
+public int[] twoSum(int[] nums, int target) {
+        if (nums.length == 0)
+            return new int[] { -1, -1 };
+        int left = 0;
+        int sum = 0;
+        for (int right = 1; right < nums.length; right++) {
+            sum = nums[left] + nums[right];
+            if (sum == target) {
+                return new int[] { left, right };
+            } else if (sum < target) {
+                left++;
+            } else {
+                right--;
+            }
+
+        }
+        return new int[] { -1, -1 };
+    }
+}
+
+//brute force approch
+public int[] twoSum(int[] nums, int target) {
+        if (nums.length == 0)
+            return new int[] { -1, -1 };
+        for (int i = 0; i < nums.length - 1 ; i++) {
+            for (int j = i+1; j < nums.length; j++) {
+                if (nums[i] + nums[j] == target) {
+                    return new int[] { i, j };
+                }
+            }
+        }
+        return new int[] { -1, -1 };
+    }
+}
